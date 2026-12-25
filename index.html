@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>ASTRA — Mathys Roger, portfolio immersif</title>
+  <meta name="description" content="Portfolio de Mathys Roger, étudiant en création digitale à Montpellier : photographie, design, web et 3D temps réel. Un voyage de la galaxie à un jardin japonais.">
+  <meta name="theme-color" content="#050608">
+  <meta property="og:title" content="ASTRA — Mathys Roger">
+  <meta property="og:description" content="Un voyage de la galaxie à un jardin japonais, puis à la plage.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <script>
+    // Decided before the first paint: the 3D journey, or the plain page (its content is all below).
+    try{if(location.hash!=='#leger'&&localStorage.getItem('astra-qualite')!=='leger')document.documentElement.classList.add('immersive')}catch(e){document.documentElement.classList.add('immersive')}
+  </script>
+  <script type="module" crossorigin src="./assets/index-JwU0nMXw.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DaGP-Ti5.css">
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header id="bar">
+    <a class="brand" href="#accueil" aria-label="ASTRA, début du voyage">ASTRA</a>
+    <nav aria-label="Sections du portfolio">
+      <a href="#a-propos" data-open="about">À propos</a>
+      <a href="#competences" data-open="skills">Compétences</a>
+      <a href="#projets" data-open="projects">Projets</a>
+      <a href="#parcours" data-open="experience">Parcours</a>
+      <a href="#contact" data-open="contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button id="audio-toggle" type="button" aria-pressed="false" title="Activer ou couper le son (U)">Son actif</button>
+      <button id="settings-open" type="button" aria-haspopup="dialog">Réglages</button>
+      <button id="mode-toggle" type="button">Mode léger</button>
+    </div>
+  </header>
+
+  <main id="voyage">
+    <canvas id="cosmos" tabindex="-1" aria-label="Voyage interactif : galaxie, planètes, jardin japonais et plage"></canvas>
+    <button id="start-orb" type="button" aria-label="Cliquez sur la sphère pour donner naissance à mon univers" hidden></button>
+    <div id="veil" aria-hidden="true"></div>
+    <p id="wait" role="status" hidden></p>
+    <button id="prompt" type="button" hidden></button>
+    <div id="keys" hidden></div>
+    <div id="stick" aria-hidden="true" hidden><i></i></div>
+    <div id="shore" hidden><button type="button" data-go="garden">Revenir au jardin</button><button type="button" data-open="contact">M’écrire</button></div>
+    <nav id="stages" aria-label="Étapes du voyage"></nav>
+    <div id="loading" role="status" aria-label="Chargement"><div class="loading-center"><div class="loading-rule" aria-hidden="true"><span id="loading-bar"></span></div><span id="percent">0%</span></div></div>
+    <p id="error" role="alert" hidden></p>
+  </main>
+
+  <div id="contenu" class="content" tabindex="-1">
+    <button id="panel-close" type="button" aria-label="Fermer la fiche">Fermer</button>
+    <section id="intro" class="page">
+      <p class="hero-name">Mathys Roger</p>
+      <h1>ASTRA</h1>
+      <p class="lead">Aux frontières de l’imagination.</p>
+      <p>Photographie, design, web et création digitale.</p>
+      <p class="light-only"><button type="button" id="enter-3d" class="action">Entrer dans le voyage en 3D</button></p>
+    </section>
+    <section id="about" class="page" aria-labelledby="t-about"><span id="a-propos" class="ancre"></span>
+      <p class="place">Le pavillon</p>
+      <h2 id="t-about" tabindex="-1">À propos</h2>
+      <p class="lead">Étudiant en création digitale à Montpellier. Je mêle photographie, design et web pour donner vie à mes idées.</p>
+      <p>Je conçois des interfaces qui mélangent identité visuelle, motion et code. J’aime créer des expériences immersives où le design n’est pas seulement beau : il raconte, guide et surprend.</p>
+      <p class="note">Disponible pour alternance, création d’identité et projets web immersifs.</p>
+    </section>
+    <section id="skills" class="page" aria-labelledby="t-skills"><span id="competences" class="ancre"></span>
+      <p class="place">Le jardin sec</p>
+      <h2 id="t-skills" tabindex="-1">Compétences</h2>
+      <dl class="skills">
+        <div><dt>Design</dt><dd>UI/UX</dd><dd>Direction artistique</dd><dd>Branding</dd><dd>Figma</dd></div>
+        <div><dt>Développement</dt><dd>React / Vite</dd><dd>WordPress</dd><dd>GSAP</dd></div>
+        <div><dt>3D temps réel</dt><dd>Three.js / WebGL</dd></div>
+        <div><dt>Image</dt><dd>Photographie</dd><dd>Motion design</dd></div>
+      </dl>
+    </section>
+    <section id="projects" class="page" aria-labelledby="t-projects"><span id="projets" class="ancre"></span>
+      <p class="place">La galerie</p>
+      <h2 id="t-projects" tabindex="-1">Projets</h2>
+      <article><h3>KIZUNA TCG</h3><p class="meta">Application web · Collection</p><p>Expérience de collection en ligne avec ouverture de boosters, profil joueur et collection vivante.</p></article>
+      <article><h3>Vellaire Notaires</h3><p class="meta">Refonte · WordPress</p><p>Refonte d’univers visuel et structuration d’un site plus clair pour une nouvelle équipe.</p></article>
+      <article><h3>Le Grand Détour</h3><p class="meta">Radio · Culture</p></article>
+      <article><h3>Motion &amp; 3D</h3><p class="meta">Animation · Visuel</p></article>
+      <article><h3>ASTRA</h3><p class="meta">Portfolio · 3D temps réel</p><p>Ce site : un voyage de la galaxie à un jardin japonais puis à une plage, calculé en direct dans le navigateur.</p></article>
+    </section>
+    <section id="experience" class="page" aria-labelledby="t-experience"><span id="parcours" class="ancre"></span>
+      <p class="place">Le sentier des lanternes</p>
+      <h2 id="t-experience" tabindex="-1">Parcours</h2>
+      <ol class="path">
+        <li><span class="date">2024 – 2025</span><h3>Terminale STI2D</h3></li>
+        <li><span class="date">2026</span><h3>MyDigitalSchool</h3><p>Montpellier</p></li>
+        <li><span class="date">2026</span><h3>ASTRA STUDIO</h3><p>Design et projets web</p></li>
+      </ol>
+    </section>
+    <section id="contact" class="page" aria-labelledby="t-contact">
+      <p class="place">La terrasse sur l’eau</p>
+      <h2 id="t-contact" tabindex="-1">Créons ensemble.</h2>
+      <p>Un projet, une idée, ou simplement envie de discuter ?</p>
+      <p><a class="mail" href="mailto:mathysroger974@gmail.com">mathysroger974@gmail.com</a></p>
+      <form id="contact-form" novalidate>
+        <label>Ton nom<input name="name" autocomplete="name" maxlength="100" required></label>
+        <label>Ton e-mail<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+        <label>Ton message<textarea name="message" rows="5" maxlength="3000" required></textarea></label>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="contact-honeypot" aria-hidden="true">
+        <button id="contact-submit" class="action" type="submit">Envoyer</button>
+        <p id="contact-status" role="status" aria-live="polite"></p>
+        <p class="fine">Ton message est transmis par le service FormSubmit.</p>
+      </form>
+    </section>
+    <footer class="page light-only"><p class="fine"><a href="credits.html">Crédits et licences</a></p></footer>
+  </div>
+
+  <dialog id="settings" aria-labelledby="t-settings">
+    <form method="dialog">
+      <h2 id="t-settings">Réglages</h2>
+      <label>Qualité graphique<select id="quality"><option value="auto">Automatique</option><option value="ultra">Ultra</option><option value="eleve">Élevé</option><option value="moyen">Moyen</option><option value="faible">Faible</option><option value="leger">Mode léger, sans 3D</option></select></label>
+      <p id="quality-note" class="fine" role="status"></p>
+      <label>Volume<input id="volume" type="range" min="0" max="100" step="1"></label>
+      <label class="check"><input id="calm" type="checkbox">Réduire les mouvements</label>
+      <table class="help"><caption>Commandes</caption>
+        <tr><th scope="row">Dans l’espace</th><td>Molette, flèches ou glissement vertical</td></tr>
+        <tr><th scope="row">Marcher</th><td>ZQSD, WASD ou flèches ; Maj pour courir</td></tr>
+        <tr><th scope="row">Regarder</th><td>Glisser la souris, ou cliquer pour la capturer</td></tr>
+        <tr><th scope="row">Ouvrir une fiche</th><td>E, puis Échap pour la fermer</td></tr>
+        <tr><th scope="row">Aller à une étape</th><td>P, J, M, L, T : planètes ; F : jardin ; R : début</td></tr>
+        <tr><th scope="row">Son</th><td>U</td></tr>
+      </table>
+      <p class="fine"><a id="audio-credits" href="credits.html" target="_blank" rel="noopener">Crédits et licences</a></p>
+      <button class="action" value="ok">Fermer</button>
+    </form>
+  </dialog>
+</body>
+</html>
