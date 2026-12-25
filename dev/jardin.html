@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>Banc du jardin</title><style>html,body{margin:0;background:#000;height:100%}canvas{width:100vw;height:100vh;display:block}</style><canvas id="c"></canvas>
+<script type="module">
+import {loadGarden} from '/src/garden/garden.js';import {PROFILES} from '/src/quality.js';import * as L from '/src/garden/layout.js';
+const q=new URLSearchParams(location.search),c=document.querySelector('#c'),gl=c.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});
+c.width=innerWidth;c.height=innerHeight;const view=(x,z,yaw,pitch=0,y)=>{const e=[x,y??L.groundAt(x,z)+L.EYE,z],f=[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)],r=[Math.cos(yaw),0,Math.sin(yaw)];return {eye:e,forward:f,right:r,up:[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]]};};
+const t0=performance.now();const g=await loadGarden(c,gl,PROFILES[q.get('p')||'eleve']);window.g=g;window.L=L;window.loadMs=performance.now()-t0;
+window.shot=(x,z,yaw,pitch,y,t=20)=>{const v=view(x,z,yaw,pitch,y);g.render(c.width,c.height,v,t-.05);g.render(c.width,c.height,v,t);return {calls:g.renderer.info.render.calls,tri:g.renderer.info.render.triangles};};
+window.bench=async(x,z,yaw,n=60)=>{const v=view(x,z,yaw,0),px=new Uint8Array(4);const s=performance.now();for(let i=0;i<n;i++)g.render(c.width,c.height,v,20+i/60);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);return (performance.now()-s)/n;};
+window.ok=true;
+</script>

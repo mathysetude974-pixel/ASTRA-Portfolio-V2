@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Banc de la plage</title><style>html,body{margin:0;background:#000;height:100%}canvas{width:100vw;height:100vh;display:block}</style><canvas id="c"></canvas>
+<script type="module">
+import {createBeach,beachCamera} from '/src/beach.js';
+const c=document.querySelector('#c'),gl=c.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:true});c.width=innerWidth;c.height=innerHeight;gl.viewport(0,0,c.width,c.height);
+const b=await createBeach(gl);await b.ready;window.shot=(d,t)=>b.draw(c.width,c.height,beachCamera(d),t);
+window.bench=n=>{const px=new Uint8Array(4),s=performance.now();for(let i=0;i<n;i++)shot(7.6,20+i/60);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);return (performance.now()-s)/n;};window.ok=true;
+</script>

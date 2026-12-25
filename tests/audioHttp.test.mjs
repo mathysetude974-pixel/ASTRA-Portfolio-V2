@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {readFile,access} from 'node:fs/promises';import {spawn} from 'node:child_process';import {createHash} from 'node:crypto';
+import {AUDIO_FILES,preloadAudio,audioFetch} from '../src/preload.js';
+const root=new URL('../',import.meta.url),digest=b=>createHash('sha256').update(b).digest('hex');
+test('chaque son annoncé existe, est un vrai fichier Ogg et sert au moins une fois',async()=>{assert.equal(new Set(AUDIO_FILES).size,AUDIO_FILES.length);for(const f of AUDIO_FILES)assert.equal((await readFile(new URL('public/'+f,root))).toString('ascii',0,4),'OggS',f);});
+test('préchargement : chaque piste une fois, copies indépendantes',async()=>{const real=globalThis.fetch;let n=0;globalThis.fetch=async()=>(n++,new Response(new Uint8Array([1,2,3])));try{await preloadAudio();assert.equal(n,AUDIO_FILES.length);const a=await(await audioFetch(AUDIO_FILES[0])).arrayBuffer(),b=await(await audioFetch(AUDIO_FILES[0])).arrayBuffer();assert.notEqual(a,b);assert.equal(b.byteLength,3);assert.equal(n,AUDIO_FILES.length);}finally{globalThis.fetch=real;}});
+const built=await access(new URL('dist/index.html',root)).then(()=>true,()=>false);
+test('le serveur local livre le site construit, avec les bons types, et rien d’autre',{skip:!built&&'dist absent : npm run build'},async()=>{const child=spawn(process.execPath,['server.mjs'],{cwd:root,env:{...process.env,ASTRA_OUVRIR:''},stdio:['ignore','pipe','inherit']});
+ try{const base=await new Promise((r,j)=>{child.stdout.on('data',c=>{const m=/http:\/\/[\d.]+:\d+\//.exec(c);if(m)r(m[0]);});child.once('exit',c=>j(Error('arrêt '+c)));});
+  for(const [f,type] of [['/','text/html'],['/audio/big-bang.mp3','audio/mpeg'],['/audio/garden-wind.ogg','audio/ogg'],['/planets/terre.webp','image/webp'],['/type/type.json','application/json']]){const r=await fetch(new URL(f,base));assert.equal(r.status,200,f);assert.ok(r.headers.get('content-type').startsWith(type),f);if(f!=='/')assert.equal(digest(Buffer.from(await r.arrayBuffer())),digest(await readFile(new URL('public/'+f,root))));}
+  for(const f of ['/server.mjs','/..%2fpackage.json','/%2e%2e/package.json','/absent.png'])assert.equal((await fetch(new URL(f,base))).status,404,f);}finally{child.kill();}});

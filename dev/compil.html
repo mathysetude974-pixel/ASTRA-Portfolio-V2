@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><script type="module">
+import {screenVertex,beachFragment as F} from '/src/beach.js';
+const cut=(s,a,b,r='')=>{const i=s.indexOf(a),j=s.indexOf(b,i);if(i<0||j<0)throw Error(a);return s.slice(0,i)+r+s.slice(j);};
+const V={tout:F,'sans foyer':cut(F,' {vec2 b=ball(ro,rd,FIRE+vec3(-1.25',' // flames'),'sans flammes':cut(F,' {vec2 b=ball(ro,rd,FIRE+vec3(0.,.72','  float d=length(cross(rd,FIRE',' {'),'sans récif':cut(F,'  vec2 b=ball(ro,rd,vec3(-8.4',' {vec2 b=ball(ro,rd,FIRE+vec3(-1.25',' }'),'sans sol':cut(F,' if(down){',' if(uDetail>0){ // sea')};
+window.run=k=>{const gl=document.createElement('canvas').getContext('webgl2'),t=performance.now(),p=gl.createProgram();for(const [k2,s] of [[gl.VERTEX_SHADER,screenVertex],[gl.FRAGMENT_SHADER,V[k]]]){const h=gl.createShader(k2);gl.shaderSource(h,s);gl.compileShader(h);gl.attachShader(p,h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))return gl.getShaderInfoLog(h);}gl.linkProgram(p);return k+' '+(gl.getProgramParameter(p,gl.LINK_STATUS)?'':gl.getProgramInfoLog(p))+(performance.now()-t).toFixed(0)+' ms';};window.names=Object.keys(V);
+</script>

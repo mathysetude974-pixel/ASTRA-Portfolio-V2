@@ -1,0 +1,5 @@
+// Fetch audio once during the entrance. Return copies to decodeAudioData (which detaches its input).
+export const AUDIO_FILES=['galaxy-ambience','travel-rush','travel-harmonic','saturn-ambience','jupiter-travel-rush','jupiter-travel-harmonic','jupiter-ambience','mars-ambience','moon-ambience','earth-ambience','descent-rush','descent-harmonic','portal-hum','portal-cross','beach-waves','beach-wind','beach-fire','beach-score','beach-birds','garden-wind','garden-bamboo','garden-water','garden-shishi','garden-bird-1','garden-bird-2','garden-bird-3',...['pierre','bois','mousse'].flatMap(s=>[1,2,3].map(n=>`step-${s}-${n}`))].map(x=>'audio/'+x+'.ogg');
+const audio=new Map();
+export async function audioFetch(url){const b=audio.get(url);if(b)return {ok:true,arrayBuffer:async()=>b.slice(0)};return fetch(url);}
+export async function preloadAudio(onProgress=()=>{}){let done=0;const pending=[...AUDIO_FILES];await Promise.all(Array.from({length:4},async()=>{while(pending.length){const url=pending.shift();const res=await fetch(url);if(!res.ok)throw Error('Audio indisponible : '+url);audio.set(url,await res.arrayBuffer());onProgress(++done/AUDIO_FILES.length);}}));}

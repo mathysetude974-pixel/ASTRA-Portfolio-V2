@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {PROFILES,ORDER,guessProfile,createScaler} from '../src/quality.js';
+test('profil proposé selon la carte graphique',()=>{const g=(s,m,c)=>guessProfile(s,m,c);assert.equal(g('ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU Direct3D11)'),'eleve');assert.equal(g('ANGLE (NVIDIA GeForce GTX 1060)'),'moyen');assert.equal(g('Apple M2'),'moyen');assert.equal(g('ANGLE (Intel, Intel(R) UHD Graphics 620)'),'faible');assert.equal(g('Google SwiftShader'),'faible');assert.equal(g('Adreno (TM) 740',true,8),'moyen');assert.equal(g('Mali-G57',true,8),'faible');assert.deepEqual([...ORDER].sort(),Object.keys(PROFILES).sort());});
+const run=(s,ms,n)=>{for(let i=0;i<n;i++)s.frame(ms);};
+test('résolution : stable si fluide, baisse si lent, plancher, remonte sans osciller',()=>{const s=createScaler();run(s,16.7,1200);assert.equal(s.scale,1);run(s,30,160);assert.ok(s.scale<1&&s.scale>=.6);run(s,30,3000);assert.equal(s.scale,.6);assert.ok(s.stuck);run(s,14,400);assert.ok(!s.stuck);const low=s.scale;run(s,14,4000);assert.ok(s.scale>low);s.reset();assert.equal(s.scale,1);});
+test('un onglet mis en pause ne fait pas baisser la qualité',()=>{const s=createScaler();for(let i=0;i<500;i++){s.frame(16);if(i%50===0)s.frame(4000);}assert.equal(s.scale,1);});

@@ -1,0 +1,4 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {CONTACT_ENDPOINT,sendContact} from '../src/contact.js';
+test('sendContact targets correct address; does not report success without explicit service confirmation',async()=>{const data={name:'Test',email:'test@example.com',message:'Test local'};let n=0;const result=await sendContact(data,async(url,opts)=>{n++;assert.equal(url,CONTACT_ENDPOINT);assert.match(url,/mathysroger974@gmail\.com$/);assert.equal(JSON.parse(opts.body).message,data.message);return new Response(JSON.stringify({success:'true'}));});assert.equal(result.success,'true');assert.equal(n,1);for(const success of [false,'false',undefined])await assert.rejects(sendContact(data,async()=>new Response(JSON.stringify({success}))),/non confirmé/);await assert.rejects(sendContact({...data,email:'nope'},async()=>{throw Error('should not call')}),/Vérifie/);});
