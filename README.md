@@ -3,6 +3,8 @@
 Un voyage de la galaxie à un jardin japonais, puis à une plage, calculé en direct dans le navigateur.
 Le même contenu existe en page simple (« Mode léger »), sans 3D.
 
+**Voir le site : https://mathysetude974-pixel.github.io/ASTRA-Portfolio-V2/**
+
 ## Lancer
 - **Sans rien installer d'autre que Node** : double-cliquer sur `LANCER_LE_PORTFOLIO.bat` (sert le dossier `dist`).
 - **Développer** : `npm install`, puis `npm run dev` (http://localhost:5180).
@@ -30,6 +32,9 @@ L'adresse du formulaire est dans `src/contact.js` et dans `index.html`.
 | Ouvrir le lieu proche | E ou le bouton affiché |
 | Étapes | P, J, M, L, T, F ; points à droite de l'écran |
 | Passer l'introduction, recommencer, son | S, R, U |
+
+## Mettre à jour le site en ligne
+`npm run build`, puis envoyer le contenu de `dist` sur la branche `gh-pages`.
 
 ## Tests
 `npm test` (logique) et `npm run e2e` (vrais navigateurs Chrome et Edge, sur `dist`). Voir `docs/08_TESTS.md`.

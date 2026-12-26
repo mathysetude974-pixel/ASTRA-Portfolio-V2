@@ -132,5 +132,5 @@ dialog input[type=range]{accent-color:var(--red);width:100%}
  .immersive .content{width:100%;transform:translateY(102%)}
  .help th{white-space:normal}
 }
-@media(pointer:coarse){#stages button{padding:11px 10px}#keys kbd{min-width:0}}
+@media(pointer:coarse){#stages button{padding:11px 10px}#keys kbd{min-width:0}#voyage:has(#stick:not([hidden])) #keys{bottom:calc(max(30px,env(safe-area-inset-bottom)) + 142px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}#loading-bar{transition:none}}
